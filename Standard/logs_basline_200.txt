@@ -1,0 +1,59 @@
+============================================================
+🔑 Simulation 1: ECC-Based Group Key Agreement (ECDH)
+============================================================
+Simulating for 200 users (1 initiator, 199 members).
+Showing details for the first 3 members...
+
+--- Step 1: Initiator (Alice) Generates her Key Pair ---
+  Alice has her key pair, ready to perform exchanges.
+
+--- Step 2: Each Member Generates their own Key Pair ---
+  Member 1 (Bob 1): Generates their key pair.
+  Member 2 (Bob 2): Generates their key pair.
+  Member 3 (Bob 3): Generates their key pair.
+
+--- Step 3: Alice performs an ECDH exchange with each member ---
+  Alice: Establishes a shared secret with Member 1.
+  Alice: Establishes a shared secret with Member 2.
+  Alice: Establishes a shared secret with Member 3.
+
+--- Results ---
+✅ ECDH Simulation Complete. All 199 secrets successfully established.
+⏱️  Total execution time for 200 users: 0.0755 seconds
+
+
+
+============================================================
+⚛️  Simulation 2: Kyber KEM-Based Key Agreement
+============================================================
+Simulating for 200 users (1 initiator, 199 members).
+Showing details for the first 3 members...
+
+--- Step 1: Initiator (Alice) Generates her Key Pair ---
+  Alice publishes her public key for the group.
+
+--- Step 2: Each Member Encapsulates a Secret for Alice ---
+  Member 1 (Bob 1): Creates a secret and sends the ciphertext to Alice.
+  Member 2 (Bob 2): Creates a secret and sends the ciphertext to Alice.
+  Member 3 (Bob 3): Creates a secret and sends the ciphertext to Alice.
+
+--- Step 3: Alice Decapsulates All Ciphertexts to Get Secrets ---
+  Alice: Decrypts ciphertext from Member 1 to get their secret.
+  Alice: Decrypts ciphertext from Member 2 to get their secret.
+  Alice: Decrypts ciphertext from Member 3 to get their secret.
+
+--- Results ---
+✅ Kyber KEM Simulation Complete. All 199 secrets successfully shared.
+⏱️  Total execution time for 200 users: 0.0050 seconds
+
+
+============================================================
+📊 Final Performance Comparison
+============================================================
+Number of Users: 200
+Standard ECC (ECDH) Total Time: 0.0755 seconds
+Post-Quantum KEM Total Time:    0.0050 seconds
+------------------------------------------------------------
+Conclusion: The post-quantum KEM was approximately 15.2 times faster.
+
+Note: Both are very fast, but Kyber provides post-quantum security with comparable or better performance.

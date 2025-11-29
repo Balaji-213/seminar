@@ -1,0 +1,13 @@
+file,k,v,total_time
+logs_sbibd_k3_trail_3.txt,3,13,0.007299999999999999
+logs_sbibd_k3_trail_1.txt,3,13,0.007
+logs_sbibd_k3_trail_2.txt,3,13,0.0069
+logs_sbibd_k5_trail_3.txt,5,31,0.0267
+logs_sbibd_k5_trail_2.txt,5,31,0.024300000000000002
+logs_sbibd_k5_trail_1.txt,5,31,0.0253
+logs_sbibd_k7_trail_2.txt,7,57,0.0603
+logs_sbibd_k7_trail_1.txt,7,57,0.0627
+logs_sbibd_k7_trail_3.txt,7,57,0.0597
+logs_sbibd_k9_trail_2.txt,9,91,0.12309999999999999
+logs_sbibd_k9_trail_1.txt,9,91,0.12229999999999999
+logs_sbibd_k9_trail_3.txt,9,91,0.12619999999999998

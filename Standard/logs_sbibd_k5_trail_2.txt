@@ -1,0 +1,36 @@
+
+=== Block-Design + Lattice-Secure Demo ===
+SBIBD parameter k=5 -> v = k^2 + k + 1 participants
+Participants (v) = 31
+
+[Setup] Generating KEM (Kyber) and Signature (Dilithium) keypairs for all participants...
+ -> key generation done.
+
+[Running blocks] For each block, initiator creates block_key and wraps it to block members using KEM + AES-GCM.
+ -> All blocks wrapped in 0.0172 seconds.
+
+[Receive & verify] Each member verifies signature, decaps, and recovers block key for each block they are in.
+ -> All members processed wrapped blocks in 0.0071 seconds.
+
+[Finalize] Derive final session key per participant by hashing block keys they received (canonical order).
+Verification: Do all participants derive the same session key?
+ -> NO
+
+Sample participant keys (hex, first 12 chars):
+ P0: ad6327b1d3fc
+ P1: 5ffcefd78fc7
+ P2: b6ddee9660fb
+ P3: eaf3472eca3d
+ P4: 318d8e465a58
+ P5: 1b56350dcb16
+ P6: 21946c196e26
+ P7: 2ad436af7b6c
+
+
+--- Example explanation lines for slides ---
+1) We build a SBIBD (v = k^2 + k + 1) to schedule blocks E[i].
+2) For each block, the smallest-index member acts as initiator and creates a random block key.
+3) The initiator securely wraps the block key to each block member using Kyber (KEM) and AES-GCM.
+4) The wrapped payload is signed with Dilithium so receivers authenticate before decapsulation.
+5) Each participant collects block keys from blocks they belong to and hashes them together to produce their session key.
+6) The printed verification indicates whether all participants arrived at the same final session key.

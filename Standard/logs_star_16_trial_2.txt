@@ -1,0 +1,43 @@
+======================================================================
+AUTHENTICATED KEM (Option A) demo — Members encapsulate & sign
+======================================================================
+Algorithm choices: KEM=ML-KEM-512, SIG=ML-DSA-65
+Members: 16 (first 16 shown verbosely)
+
+[Step 0] Initiator (Alice) created Kyber keypair.
+  - public key len: 800 bytes
+
+[Step 1] Generated Dilithium signature keypairs for all members.
+
+[Step 2] Members encapsulate to the initiator and sign ciphertexts (parallel)...
+  -> encapsulation & signing done in 0.0023 seconds
+
+[Step 3] Initiator verifies signatures and decaps ciphertexts...
+  -> verify+decap done in 0.0006 seconds
+
+[Summary] verified 16/16 signatures; 16/16 decaps matched.
+
+First few member details (member_id, ciphertext_len, sig_ok, decap_match):
+   (2, 768, True, True)
+   (8, 768, True, True)
+   (4, 768, True, True)
+   (1, 768, True, True)
+   (7, 768, True, True)
+   (6, 768, True, True)
+   (9, 768, True, True)
+   (0, 768, True, True)
+   (3, 768, True, True)
+   (5, 768, True, True)
+   (10, 768, True, True)
+   (11, 768, True, True)
+   (13, 768, True, True)
+   (15, 768, True, True)
+   (12, 768, True, True)
+   (14, 768, True, True)
+
+All done.
+
+Example explanation lines you can use in your report:
+ - Each member encapsulated to the initiator's Kyber public key and signed the ciphertext with Dilithium.
+ - The initiator verified the signature before decapsulating; this prevents MitM and ciphertext substitution.
+ - For each member the recovered secret matched the member's secret, proving correctness.
