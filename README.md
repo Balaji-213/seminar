@@ -1,4 +1,4 @@
-Post-Quantum Group Key Agreement Benchmarks
+# Post-Quantum Group Key Agreement Benchmarks
 
 This repository contains code to benchmark and demonstrate post-quantum–secure group key agreement schemes and compare them against classical ECC/ECDH baselines. It includes:
 
@@ -16,8 +16,8 @@ A shell script to build and install liboqs and liboqs-python.
 
 All post-quantum primitives are implemented using the Open Quantum Safe (oqs) Python bindings, with standardized algorithms such as ML-KEM and ML-DSA.
 
-Repository Structure
-Core benchmarks
+# Repository Structure
+## Core benchmarks
 
 benchmark_one_kem_new_dev.py
 Micro-benchmark that compares a standard 2-party ECC key agreement (ECDH on SECP384R1) implemented with the cryptography library against a Kyber768 KEM using oqs. It reports average runtime per iteration and highlights the performance gap between classical ECC and lattice KEM. 
@@ -34,7 +34,7 @@ Prints total execution times for both schemes and a final performance comparison
 
 benchmark_one_kem_new_dev
 
-Protocol demos
+## Protocol demos
 
 Check_1.py – Star Authenticated KEM Demo
 Implements an authenticated KEM in a star topology (“Option A”):
@@ -83,7 +83,7 @@ Optionally inserts virtual “cloud” users to reach a power-of-two structure s
 Verifies that all real users derive the same session key and prints a security/complexity summary.
 It also contains benchmarking helpers (ECC vs PQ operations) and logs lines like Testing with N users and Protocol completed in X.XXXX seconds, which are used by the plotting scripts.
 
-Plotting utilities
+## Plotting utilities
 
 These scripts parse plain-text logs and produce CSVs and runtime plots.
 
@@ -117,7 +117,7 @@ Aggregates (mean/std) per group size, writes star_results.csv, and generates sta
 
 plot_star
 
-Environment setup
+## Environment setup
 
 install_2.sh
 Bash script to set up a working environment for liboqs and liboqs-python:
@@ -134,7 +134,7 @@ Installs the Python wrapper liboqs-python from GitHub with pip.
 
 Runs a small Python snippet to test that oqs imports correctly and prints available KEM algorithms.
 
-Prerequisites
+## Prerequisites
 
 OS: Linux (scripts assume apt and standard build tools).
 
@@ -142,14 +142,14 @@ Python: 3.x with venv module.
 
 System packages: Installed automatically by install_2.sh (cmake, ninja-build, libssl-dev, python3-dev, git, build-essential).
 
-Environment Setup
+## Environment Setup
 
 From the repo root:
 
-# Make the script executable
+## Make the script executable
 chmod +x install_2.sh
 
-# Run the setup script
+## Run the setup script
 ./install_2.sh
 
 
@@ -167,11 +167,11 @@ Note: After opening a new shell, you may need to re-activate the venv:
 
 source ~/oqs-env_2/bin/activate
 
-How to Run the Scripts
+# How to Run the Scripts
 
 All commands below assume you have activated the virtual environment (e.g., source ~/oqs-env_2/bin/activate) and are in the project directory.
 
-1. Micro ECC vs Kyber Benchmark
+## Micro ECC vs Kyber Benchmark
 python benchmark_one_kem_new_dev.py
 
 
@@ -185,7 +185,7 @@ benchmark_final_maincode_balaji
 
 Prints average runtime (in ms) for each and a note about relative performance and PQ security.
 
-2. Group ECC vs Kyber Benchmark
+## Group ECC vs Kyber Benchmark
 python benchmark_final_maincode_balaji.py
 
 
@@ -201,7 +201,7 @@ At the end, prints a summary comparing total execution times.
 
 You can edit NUM_USERS at the top of the file to explore other group sizes.
 
-3. Star Authenticated KEM Demo (Option A)
+## Star Authenticated KEM Demo (Option A)
 python Check_1.py
 
 
@@ -233,7 +233,7 @@ Count of verified signatures and matching secrets.
 
 A sample of (member_id, ciphertext_len, sig_ok, decap_match) tuples.
 
-4. SBIBD + Lattice-Secure Demo
+## SBIBD + Lattice-Secure Demo
 python Check_2.py
 
 
@@ -265,7 +265,7 @@ Prints timing for block processing and a final “YES/NO” agreement result.
 
 You can change k in the if __name__ == "__main__": block to experiment with different SBIBD sizes.
 
-5. Latin-Based Lattice Square Key Agreement (LBLS-KA)
+## Latin-Based Lattice Square Key Agreement (LBLS-KA)
 python latin_test_final_balaji.py
 
 
@@ -291,7 +291,7 @@ plot_latin
 
 You can adjust test_sizes in __main__ to match the group sizes you want to benchmark.
 
-Generating Plots from Logs
+# Generating Plots from Logs
 
 All plotting scripts follow a common pattern:
 
@@ -305,7 +305,7 @@ Produce a PNG plot.
 
 Make sure you have matplotlib and pandas installed (they should be installed into your venv when needed).
 
-1. Latin LBLS-KA Runtime vs Group Size
+## Latin LBLS-KA Runtime vs Group Size
 python plot_latin.py --logs path/to/latin/logs \
                      --out_csv latin_results.csv \
                      --out_png latin_runtime.png
@@ -321,7 +321,7 @@ latin_runtime.png – error-bar plot of runtime vs group size.
 
 plot_latin
 
-2. SBIBD-Based KA Runtime vs Group Size
+## SBIBD-Based KA Runtime vs Group Size
 python plot_sbibd.py --logs path/to/sbibd/logs \
                      --out_csv sbibd_results.csv \
                      --out_png sbibd_runtime.png
@@ -337,7 +337,7 @@ sbibd_runtime.png – runtime vs v.
 
 plot_sbibd
 
-3. Star Authenticated KEM Runtime vs Group Size
+## Star Authenticated KEM Runtime vs Group Size
 python plot_star.py --logs path/to/star/logs \
                     --out_csv star_results.csv \
                     --out_png star_runtime.png
@@ -353,16 +353,16 @@ star_runtime.png – runtime vs group size with error bars.
 
 plot_star
 
-Suggested Reproducibility Workflow
+# Suggested Reproducibility Workflow
 
-Set up environment
+## Set up environment
 
 chmod +x install_2.sh
 ./install_2.sh
 source ~/oqs-env_2/bin/activate
 
 
-Run protocol benchmarks to generate logs
+## Run protocol benchmarks to generate logs
 
 Run latin_test_final_balaji.py and redirect output to something like latin_logs_trial_1.txt.
 
@@ -370,15 +370,15 @@ Run Check_2.py with various k and save logs logs_sbibd_k3.txt, logs_sbibd_k5.txt
 
 Run Check_1.py for different group sizes and save logs logs_star_8.txt, logs_star_16.txt, etc.
 
-Generate CSVs and plots
+## Generate CSVs and plots
 
 Use plot_latin.py, plot_sbibd.py, plot_star.py on the corresponding log folders.
 
-Use micro/group benchmarks
+## Use micro/group benchmarks
 
 Run benchmark_one_kem_new_dev.py and benchmark_final_maincode_balaji.py to get headline numbers comparing ECC vs post-quantum KEMs.
 
-Troubleshooting
+# Troubleshooting
 
 ModuleNotFoundError: No module named 'oqs'
 Make sure:
